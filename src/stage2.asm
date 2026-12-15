@@ -25,6 +25,12 @@ print_next:
 print_done:
     cli
 
+    ; Enable A20 address line
+    in al, 0x92
+    or al, 0x02
+    and al, 0xFE
+    out 0x92, al
+
 halt:
     hlt
     jmp halt
